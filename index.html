@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Саня, с днём рождения!</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="orbit.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="stage" tabindex="0" aria-labelledby="gallery-title" aria-describedby="gesture">
+      <h1 id="gallery-title">Саня, с днём<br> ро<span class="heading-gap">ж</span>дения!</h1>
+      <p class="caption">С 25 чем-то летия тебя &lt;3</p>
+      <div class="photos"></div>
+      <span id="gesture" class="visually-hidden">Вращайте фотографии перетаскиванием или клавишами со стрелками. Нажмите на фото, чтобы открыть его. Пробел на области галереи приостанавливает и возобновляет вращение.</span>
+    </section>
+  </main>
+  <dialog class="viewer" aria-labelledby="photo-caption" autofocus>
+    <figure>
+      <figcaption id="photo-caption"></figcaption>
+      <img class="viewer-image" alt="">
+    </figure>
+  </dialog>
+</body>
+</html>
