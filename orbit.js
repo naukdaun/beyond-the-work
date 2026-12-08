@@ -66,7 +66,7 @@ let paused = reduced.matches;
 function render() {
   const narrow = width < 621;
   const radiusX = Math.min(width * (narrow ? .40 : .385), 840);
-  const radiusY = Math.min(height * (narrow ? .32 : .39), width * (narrow ? .35 : .22), 375);
+  const radiusY = Math.min(height * (narrow ? .44 : .39), width * (narrow ? .68 : .22), 375);
   const sinPitch = Math.sin(pitch);
   const cosPitch = Math.cos(pitch);
 
@@ -130,6 +130,9 @@ stage.addEventListener("pointerdown", (event) => {
   gesture = { id: event.pointerId, startX: event.clientX, startY: event.clientY,
     x: event.clientX, y: event.clientY, time: performance.now(), moved: false };
 });
+
+window.addEventListener("pointerdown", () => { stage.dataset.pointerFocus = ""; }, { capture: true });
+window.addEventListener("keydown", () => { delete stage.dataset.pointerFocus; }, { capture: true });
 
 window.addEventListener("pointermove", (event) => {
   if (!gesture || event.pointerId !== gesture.id) return;
